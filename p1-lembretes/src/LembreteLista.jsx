@@ -7,6 +7,10 @@ const LembreteLista = (props) => {
 
         <p className='m-0 text-center flex-grow-1'>{props.lembrete}</p>
 
+        <button type='button' className='btn m-0 p-0 b-0' onClick={props.favoritar}>
+          <i className={`m-0 ${props.isFavorito ? props.iconesFavoritar.favorito : props.iconesFavoritar.nFavorito} fa-lg text-warning`}></i>
+        </button>
+
         <button type='button' className='btn m-0 p-0 b-0' onClick={props.remover}>
           <i className="m-0 fa-solid fa-trash fa-lg text-danger"></i>
         </button>

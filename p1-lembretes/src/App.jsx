@@ -9,12 +9,18 @@ class App extends React.Component {
 
     this.adicionarLembrete = this.adicionarLembrete.bind(this)
     this.remover = this.remover.bind(this)
+    this.favoritar = this.favoritar.bind(this)
+  }
+
+  iconesFavoritar = {
+    favorito: 'fa-solid fa-star',
+    nFavorito: 'fa-regular fa-star'
   }
 
   adicionarLembrete(novoLembrete){
     if(novoLembrete.trim() !== ''){
       const lembretes = this.state.lembretes.slice()
-      lembretes.push({texto: novoLembrete})
+      lembretes.push({texto: novoLembrete, favorito: false})
       this.setState({lembretes})
     }
   }
@@ -23,6 +29,16 @@ class App extends React.Component {
     const lembretes = this.state .lembretes.filter((_, i) => i !== index)
     this.setState({lembretes})
     alert('Lembrete Removido')
+  }
+
+  favoritar(index){
+    const lembretes = this.state.lembretes.map((lembrete, i) =>{
+      if(i === index){
+        return {...lembrete, favorito: !lembrete.favorito}
+      }
+      return lembrete
+    })
+    this.setState({lembretes})
   }
 
   render() {
@@ -45,6 +61,9 @@ class App extends React.Component {
                 key={index}
                 lembrete={lembrete.texto}
                 remover={() => this.remover(index)}
+                favoritar={() => this.favoritar(index)}
+                iconesFavoritar={this.iconesFavoritar}
+                isFavorito={lembrete.favorito}
               />
             ))}
           </div>
