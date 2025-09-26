@@ -1,14 +1,28 @@
+import React from 'react'
 import LembreteEntrada from "./LembreteEntrada"
 import LembreteLista from "./LembreteLista"
 
-const App = () => {
-  const lembretes = [
-    'Preparar aula de programação',
-    'Fazer feira',
-    'Preparar marmitas'
-  ]
-  return (
-    <div className="container vh-100 d-flex justify-content-center align-items-center">
+class App extends React.Component {
+  constructor(props) {
+    super(props)
+    this.state = {lembretes: []}
+
+    this.adicionarLembrete = this.adicionarLembrete.bind(this)
+  }
+
+  adicionarLembrete(novoLembrete){
+    if(novoLembrete.trim() !== ''){
+      const lembretes = this.state.lembretes.slice()
+      lembretes.push({texto: novoLembrete})
+      this.setState({lembretes})
+    }
+  }
+
+  render() {
+    const lembretes = this.state.lembretes
+
+    return(
+      <div className="container vh-100 d-flex justify-content-center align-items-center">
       <div className="row w-100">
 
         <div className="row mb-4">
@@ -19,18 +33,22 @@ const App = () => {
 
         <div className="row mb-4">
           <div className="col text-center border rounded-2 p-4">
-            <LembreteLista lembrete={lembretes[0]}/>
-            <LembreteLista lembrete={lembretes[1]}/>
-            <LembreteLista lembrete={lembretes[2]}/>
+            {lembretes.map((lembrete, index) => (
+              <LembreteLista
+                key={index}
+                lembrete={lembrete.texto}
+              />
+            ))}
           </div>
         </div>
 
         <div className="row">
-          <LembreteEntrada/>
+          <LembreteEntrada onAdicionarLembrete={this.adicionarLembrete}/>
         </div>
       </div>
     </div>
-  )
+    )
+  }
 }
 
 export default App
