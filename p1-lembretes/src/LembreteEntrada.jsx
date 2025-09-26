@@ -21,19 +21,19 @@ class LembreteEntrada extends React.Component {
 
   render(){
     return (
-      <div className='card border-0 p-0 align-items-center'>
+      <div className='card border-0 p-0 align-items-center w-100'>
         <form onSubmit={this.handleSubmit} className='w-100'>
-          <div className='row w-100 mb-2'>
+          <div className='mb-2'>
             <input 
-              className='text-center border-1 rounded-2 p-2' 
+              className='form-control text-center border-1 rounded-2 p-2 w-100' 
               type="text" 
               placeholder='Digite seu lembrete' 
               value={this.state.novoLembrete} 
               onChange={this.onInputChange}
             />
           </div>
-          <div className='row w-100'>
-            <button type="submit" className='btn btn-success p-2'>
+          <div>
+            <button type="submit" className='btn btn-success p-2 w-100'>
               Salvar
             </button>
           </div>

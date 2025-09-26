@@ -8,6 +8,7 @@ class App extends React.Component {
     this.state = {lembretes: []}
 
     this.adicionarLembrete = this.adicionarLembrete.bind(this)
+    this.remover = this.remover.bind(this)
   }
 
   adicionarLembrete(novoLembrete){
@@ -16,6 +17,12 @@ class App extends React.Component {
       lembretes.push({texto: novoLembrete})
       this.setState({lembretes})
     }
+  }
+
+  remover(index){
+    const lembretes = this.state .lembretes.filter((_, i) => i !== index)
+    this.setState({lembretes})
+    alert('Lembrete Removido')
   }
 
   render() {
@@ -37,6 +44,7 @@ class App extends React.Component {
               <LembreteLista
                 key={index}
                 lembrete={lembrete.texto}
+                remover={() => this.remover(index)}
               />
             ))}
           </div>
